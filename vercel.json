@@ -1,0 +1,43 @@
+{
+  "version": 2,
+  "builds": [
+    {
+      "src": "wsgi.py",
+      "use": "@vercel/python",
+      "config": {"maxDuration": 10}
+    },
+    {
+      "src": "web/**",
+      "use": "@vercel/static"
+    }
+  ],
+  "routes": [
+    {
+      "src": "/api/(.*)",
+      "dest": "wsgi.py"
+    },
+    {
+      "src": "/web/(.*)",
+      "dest": "web/$1"
+    },
+    {
+      "src": "/manifest.json",
+      "dest": "web/manifest.json"
+    },
+    {
+      "src": "/service-worker.js",
+      "dest": "web/service-worker.js"
+    },
+    {
+      "src": "/icons/(.*)",
+      "dest": "web/icons/$1"
+    },
+    {
+      "src": "/(.*)",
+      "dest": "web/index.html"
+    }
+  ],
+  "env": {
+    "FLASK_ENV": "production"
+  }
+}
