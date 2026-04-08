@@ -1,0 +1,10 @@
+📁 ai-content-assistant (新建仓库)
+├── 📄 server.py
+├── 📄 requirements.txt  
+├── 📄 vercel.json
+├── 📁 web/
+│   ├── 📄 index.html
+│   ├── 📄 manifest.json
+│   ├── 📄 service-worker.js
+│   └── 📁 icons/
+└── 📄 README.md
